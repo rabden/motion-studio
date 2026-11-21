@@ -1,0 +1,3 @@
+films/*/node_modules/
+films/*/out/*.mp4.tmp
+.DS_Store

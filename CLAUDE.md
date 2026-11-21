@@ -1,0 +1,1 @@
+Read and follow `AGENTS.md`. It is the entry point for this project. A setup check runs automatically at session start (`.claude/settings.json`); act on its result as AGENTS.md says. The remocn skills are also in `.claude/skills/`.

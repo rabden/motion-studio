@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'Motion Studio setup check (tools/doctor.sh). Follow AGENTS.md \"At the start of every session\": if MISSING, ask the user before installing.'; bash \"$CLAUDE_PROJECT_DIR/tools/doctor.sh\" 2>&1; exit 0",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  }
+}
