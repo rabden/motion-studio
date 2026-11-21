@@ -1,0 +1,26 @@
+01|z1zvQuHTLSC0gn7u|0.5|v15 0.5s  KINETIC WORD - one word, centre, accent dot
+02|E5vFDqlOXaODfoqm|3.3|v05 3.3s  GIANT WORD slam
+03|3840x2160|7.6|v03 7.6s  LIQUID TYPE fills frame
+04|just-text-it|5.0|v13 5s  SMALL TYPE in huge whitespace
+05|iPnmeLxmJYIkew1X|8.3|v12 8.3s  WORD + OBJECT pair
+06|VDsEebXc-1278_9K|10.2|v09 10.2s  MACRO - UI text fills frame
+07|VDsEebXc-1278_9K|11.0|v09 11s  PULL-BACK reveal of app
+08|1920x1080|7.6|v02 7.6s  ONE UI ELEMENT + cursor on colour
+09|1920x1080 (1)|10.6|v01 10.6s  INPUT + CLICK, centre
+10|1920x1080 (1)|5.6|v01 5.6s  WORD with depth-blurred UI around
+11|fdqXGVrN4nT8iJ2y|6.2|v10 6.2s  HUB fan-out diagram
+12|fdqXGVrN4nT8iJ2y|10.5|v10 10.5s  HERO OBJECTS + caption below
+13|just-text-it|12.5|v13 12.5s  SENTENCE with inline photo
+14|Mt345aEEVsGQ8nD2|20.5|v06 20.5s  GENERATED APP fills frame
+15|3840x2160|5.5|v03 5.5s  COLLAGE orbiting a word
+16|VDsEebXc-1278_9K|17.0|v09 17s  CARDS fly through, colour field
+17|U6s2Gy5eWEAzl_zp|12.2|v07 12.2s  GIANT STAT
+18|ywpCVp8cqL0eIJ5_|1.5|v14 1.5s  PATTERN WALL + search pill
+19|ywpCVp8cqL0eIJ5_|12.0|v14 12s  ONE CARD multiplies into a wall
+20|UM5o8RQ0JseXG9xi|11.5|v08 11.5s  3D OBJECT on dark stage
+21|just-text-it|36.5|v13 36.5s  FULL-FRAME COLOUR FLIP
+22|E5vFDqlOXaODfoqm|4.3|v05 4.3s  PIXEL DISSOLVE seam
+23|3840x2160|14.2|v03 14.2s  MASCOT bursts out of UI
+24|1920x1080 (1)|64.0|v01 64s  CALM LOCKUP + CTA
+25|just-text-it|32.5|v13 32.5s  VERB SWAP with inline UI card
+26|ywpCVp8cqL0eIJ5_|6.5|v14 6.5s  ONE CARD centred, rows type
