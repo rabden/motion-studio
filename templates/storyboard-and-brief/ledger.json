@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "fps": 30,
+  "film": "<film-slug>",
+  "seams": [
+    {
+      "id": "beat-1 -> beat-2",
+      "cut_s": 0.0,
+      "cut_frame": 0,
+      "technique": "<velocity-matched / zoom-through / morph / hard cut>",
+      "exit": { "selector": "#beat-1", "axis": "y", "dir": -1 },
+      "entry": { "selector": "#beat-2", "axis": "y", "dir": -1 }
+    }
+  ]
+}

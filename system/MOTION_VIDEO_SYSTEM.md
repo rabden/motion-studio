@@ -2,7 +2,7 @@
 
 Every new motion video starts in a **new session** with its own folder `films/<film-slug>/` and follows this document. If a required file, tool or asset is missing, say what is missing and stop for that item; never invent product screens, props, durations or claims.
 
-All paths are relative to the project root (the folder with `AGENTS.md`). Run shell tools as `bash tools/<script>.sh` and Python tools as `python3 -I tools/<script>.py`. "Ring" in this file is the project owner: the person you make the film for.
+All paths are relative to the project root (the folder with `AGENTS.md`). Run shell tools as `bash tools/<script>.sh` and Python tools as `python3 tools/<script>.py` (or inside a venv; avoid `python3 -I` when packages are installed with `--user`, as `-I` hides user site-packages). "Ring" in this file is the project owner: the person you make the film for.
 
 ## Source order (when sources disagree, the higher one wins)
 1. **The 15 example videos** in `examples/videos/`, digested in `system/SCENE_GRAMMAR.md`, `examples/SCENE_GRAMMAR_BOARD.jpg`, `examples/BREAKDOWNS.md` and the per-video sheets and audio. They define taste, structure, layout, pacing and motion. **The examples are the law.**
@@ -56,6 +56,8 @@ An earlier AI-written `MOTION-VIDEO-PLAYBOOK.md` was **retired** and is not incl
 | 9 | `research/How to Sell Launch Videos With Opus 5.5: The Full Playbook F.md` | Frame-numbered timeline, BRIEF.md, three stills, scoped edits |
 | 10 | `libs/video-shotcraft/FOR_THREADS.md` | SFX and music library, beat sync, shot recipes |
 | 11 | `skills/add`, `skills/changelog`, `skills/studio` | Only when the job needs them |
+| 12 | `system/INTEGRATION_POLICY.md`, `system/DETERMINISM.md` | Only when integrating external code/assets or using GSAP/Lottie/WebGL/HTML seek |
+| 13 | `skills/remotion-core`, `skills/gsap-seek`, `skills/lottie-motion`, `skills/ref-reverse-engineer`, `skills/hyperframe-html` | Only when the film needs Remotion API depth, opt-in GSAP/Lottie, reference cloning, or HTML+Playwright rendering |
 
 From the two papers, keep: the model writes a frame function; separate product facts from film choices; reference analysis written down (palette hex, type, composition, pacing, motion, texture, keep / do not copy); each beat has an entry state, exit state and reason; every moment gets a global frame number; three stills before playback; scoped edits (where, what is wrong, what changes, what stays fixed); fix missing info and unreadable text first, then timing, then detail; a fresh session reviews; each format is its own composition; gates instead of free runs.
 
@@ -99,8 +101,10 @@ films/<film-slug>/
 ```
 
 **Gate 0. Brief.** Product, the one thing the viewer must remember, audience, length, formats, real logo, real screens, brand colours and fonts, music. Infer from the repo or site first, ask Ring once for the rest. Verify every feature and claim against the product's docs. A missing real screen is a blocker.
+- *Optional helpers:* capture brand board, palette, fonts and screens with `node tools/ref/brand.mjs` and official SVG marks with `node tools/ref/fetch_logo.mjs`; starter docs live in `templates/storyboard-and-brief/`.
 
 **Gate 1. Examples.** Section 2, `reviews/reference-notes.md`.
+- *Optional helpers:* for analysing new reference clips or live pages use `skills/ref-reverse-engineer/`, `python3 tools/ref/burst.py`, and query rule-only precedents with `python3 tools/ref/precedent.py`.
 
 **Gate 2. Storyboard.** Use the `skills/video` storyboard table **with these extra columns**: `Scene type` (A1-G1), `Borrowed from` (video, seconds, sheet), `Focal object, size, position`, `Stage`, `Seam in / out`. Then write `reviews/grammar-check.md` and confirm:
 - no two neighbouring beats share a scene type;
@@ -111,27 +115,32 @@ films/<film-slug>/
 - at least 2 object-to-object seams;
 - every beat names a remocn v3 component picked from `libs/remocn/GRAMMAR_TO_REMOCN.md` for its scene type (docs page and example read, atlas clip watched if present) or sits under "Build new" with the reason;
 - no remocn piece is used twice in a film unless it is the signature move, and every piece gets your own copy, images (`staticFile`) and brand colours, never its demo content or the remocn logo.
+- *Optional helpers:* track matching exit/entry axes in `ledger.json` (`templates/storyboard-and-brief/`); consult `skills/remotion-core/` for Remotion v4 APIs and `skills/lottie-motion/` for timing/easing tables (rules 1–20 override any external doc).
 Show the storyboard to Ring and **wait for a yes**.
 
 **Gate 3. Opening and three stills.** Build the first two beats, render stills at the start, the settle and the hold of each, look at them. Readable at phone size, nothing cropped or overlapping, focal object obvious. Then build the rest.
 
-**Gate 4. Rough cut against the examples.** Every render gets a new version number, and every sheet folder is named after that mp4 and regenerated from it (`reviews/compare-v3/`, `reviews/sheets-v3/`). Never judge a film from a sheet folder made from an older render (on markview, `sheets_v2/` held v1 frames and a failure test passed on the wrong film). Render, then `bash tools/compare-to-examples.sh out/rough.mp4 reviews/compare <two example folders>` and look at `compare.jpg`. Run the **failure test** in `SCENE_GRAMMAR.md`. Also `bash tools/make-sheets.sh` on your film and check the 12 fps sheets around every seam. Optional: `python3 -I tools/cadence.py` (product films in the library score 84-100%).
+**Gate 4. Rough cut against the examples.** Every render gets a new version number, and every sheet folder is named after that mp4 and regenerated from it (`reviews/compare-v3/`, `reviews/sheets-v3/`). Never judge a film from a sheet folder made from an older render (on markview, `sheets_v2/` held v1 frames and a failure test passed on the wrong film). Render, then `bash tools/compare-to-examples.sh out/rough.mp4 reviews/compare <two example folders>` and look at `compare.jpg`. Run the **failure test** in `SCENE_GRAMMAR.md`. Also `bash tools/make-sheets.sh` on your film and check the 12 fps sheets around every seam. Optional: `python3 tools/cadence.py` (product films in the library score 84-100%).
 - **24 fps seam check (Ring reviews this way).** For every hand-off where an object flies to, morphs into or is replaced by another, and for every cut, run `bash tools/seam-strip.sh out/film-vN.mp4 <start> <end>` over that second and look at every frame. Fail on any drift-then-snap, a jump of the cursor or the flying object between two frames, a first frame after a cut that is still empty or still shows the old subject, or anything overlapping.
 - **Geometry bugs that broke markview, check for them in code:** (a) never read a target position (`getBoundingClientRect`, `offsetLeft`, a ref's measure) from an element inside a hidden scene: it returns 0 and the flight drifts, then snaps. Use layout constants, or measure once while the target is laid out and visible. (b) When a line, row or block is inserted, everything below it must move by its height; render the frame after each insert and check that no box overlaps another.
+- *Optional automated QA:* `python3 tools/qa/spikecheck.py` (1-frame pops / black frames / A-V mismatch), `python3 tools/qa/uibbox.py` (UI text jitter), and `node tools/qa/lint-slop.mjs` (deck/chrome/HUD anti-slop checks).
 
 **Gate 5. Critique panel and repair (always, before Ring sees the film; no permission needed, this file asks for it).** On the first full render, run four critics in parallel (subagents, if your agent has them), otherwise do four separate passes yourself, one lens at a time, writing each file before starting the next; each critic gets one lens and only rendered frames, the brief, the storyboard and example sheets:
 1. **Craft and composition**: focal point, scale, stage, "does it belong next to the examples?";
 2. **Story and copy**: does a viewer learn what the product is for; does every mock match the product's real behaviour (read the code); any caption that repeats the picture;
 3. **Transitions at 24 fps**: every seam with `tools/seam-strip.sh`, ranked;
 4. **Pacing and music**: beat sheet, `tools/check-mix.py`, payoff frames held long enough (no key frame under 0.5 s), one continuous 5-6 s product passage.
+5. **Verification (optional 5th pass after rebuild)**: builder-blind check of prior defects as `FIXED` / `PARTLY` / `STILL PRESENT` plus regression hunt (`templates/storyboard-and-brief/critique-verification.md`).
 Each writes `reviews/critique-<lens>.md` with timestamped, ranked changes. Merge them into one beat sheet, rebuild, then show Ring. On markview this panel turned "much better" v2 into v3 in one pass; skipping it in v1 cost a full rebuild.
+- *Optional helpers:* `skills/lottie-motion/references/troubleshooting.md` (motion smell → fix lookup) and `python3 tools/qa/blind_review.py` (blind side-by-side A/B HTML review of vN vs vN+1).
 
 **Gate 6. Sound, formats, export.**
 - SFX from `libs/video-shotcraft/assets/audio/sfx/<category>/`, music from `assets/audio/bgm/` or another licensed source. Read `libs/video-shotcraft/references/sound-design.md` and `music-beat-sync.md`.
 - Pick music with a build, a drop and an ending (examples: 118-138 BPM); fit BPM and phase with `tools/analyse-audio.py`; put the drop on the first product moment (v09 drops at 4.3 s on the first prompt); cuts on onsets (examples: 57-100% within 70 ms).
 - One SFX per visual event at its frame, in one `{from, src, volume}` table with a comment per event; music about 0.34 with fades; render a with-music and a no-music version.
 - Master about -14 LUFS, true peak -1.5 dBTP; check on a phone speaker.
-- Run `python3 -I tools/check-mix.py out/film-vN.mp4` **on the final mp4**, not the wav: AAC encoding raises peaks (markview v5 measured -1.5 dBTP on the mix and -0.8 in the mp4). It also gives the real beat phase (set the beat-grid offset from it, never by hand: markview v2 was 80 ms late), the loudness range (under 4 LU means the music has no shape; add a stop, a break and a re-entry on the big moment) and how many cuts land on onsets.
+- Run `python3 tools/check-mix.py out/film-vN.mp4` **on the final mp4**, not the wav: AAC encoding raises peaks (markview v5 measured -1.5 dBTP on the mix and -0.8 in the mp4). It also gives the real beat phase (set the beat-grid offset from it, never by hand: markview v2 was 80 ms late), the loudness range (under 4 LU means the music has no shape; add a stop, a break and a re-entry on the big moment) and how many cuts land on onsets.
+- *Optional mastering & license checks:* `tools/audio/` (`backtime-music.py`, `solve-sfx-gains.py`, `verify-cue.sh`, `master.sh`), `python3 tools/check-licenses.py` against `assets/catalog.json` (blocks quarantined/unverified audio before paid delivery), and `skills/remotion-core/references/caption-delivery-check.md` when shipping captions.
 - 9:16 and 1:1 are separate compositions from the same story, never crops.
 - `ffprobe` the export, final 2 fps contact sheet, file around 30 MB or less.
 
@@ -142,9 +151,9 @@ Each writes `reviews/critique-<lens>.md` with timestamped, ranked changes. Merge
 ## 4. Renderer
 
 - **Default: Remotion + remocn.** Author at 1280x720, 30 fps (remocn's canvas); render 1080p with `--scale=1.5`, 4K with `--scale=3`. Square or vertical as their own compositions. Setup: `skills/video/scripts/setup.mjs`, then `skills/studio/scripts/studio.mjs init` (ask before touching an existing project).
-- **Render flags:** always `--gl=angle` (`@remocn/gsh` grounds render black without it). If Remotion's bundled headless shell fails to load Google Fonts (certificate errors, usually behind a proxy), pass `--browser-executable=<full Chrome or Chromium>`; never turn off TLS checks.
+- **Render flags:** always `--gl=angle` (`@remocn/gsh` grounds render black without it). If Remotion's bundled headless shell fails to load Google Fonts (certificate errors, usually behind a proxy), pass `--browser-executable=<full Chrome or Chromium>`; never turn off TLS checks. **Caveat:** `--browser-executable` breaks `<HtmlInCanvas>`, `<HtmlInCanvasMotionBlur>`, and `@remotion/effects` pipelines — prefer local `@remotion/fonts` instead when using those features (see `system/DETERMINISM.md`).
 - **Register compositions with `lazyComponent`** (`() => import('...')`), not static imports: some v3 modules throw at load (malformed remocn-logo path) and a static import of one breaks every composition in the bundle. Details in `libs/remocn/REMOCN_FIRST.md`.
-- **Alternative: an HTML page driven by `seek(t)` and rendered frame by frame with Playwright + ffmpeg**, only when the film needs rebuilt product UI that remocn cannot express. Same rules, same gates. It is not a reason to drop the scene grammar.
+- **Alternative: an HTML page driven by `seek(t)` and rendered frame by frame with Playwright + ffmpeg**, only when the film needs rebuilt product UI that remocn cannot express. Same rules, same gates. It is not a reason to drop the scene grammar. See `skills/hyperframe-html/SKILL.md`, `templates/html-playwright/`, and `system/DETERMINISM.md`.
 - State the choice in `BRIEF.md`; one renderer per film.
 
 ---

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "provenance": "Schema adapted from heygen-com/hyperframes-launches (Apache-2.0, heygen-apple-motion/*/ledger.json)",
+  "fps": 30,
+  "notes": "Every cut/seam declares matching exit and entry motion vectors so motion momentum stays continuous. Verify every cut time with tools/seam-strip.sh at 24 fps.",
+  "seams": [
+    {
+      "id": "hook -> hero",
+      "cut_s": 2.4,
+      "cut_frame": 72,
+      "technique": "velocity-matched upward lift",
+      "exit": { "selector": "#beat-1-title", "axis": "y", "dir": -1 },
+      "entry": { "selector": "#beat-2-stage", "axis": "y", "dir": -1 }
+    },
+    {
+      "id": "hero -> product-dive",
+      "cut_s": 5.1,
+      "cut_frame": 153,
+      "technique": "inverse zoom-through (both sides pull back)",
+      "exit": { "selector": "#beat-2-stage", "axis": "z", "dir": -1 },
+      "entry": { "selector": "#beat-3-canvas", "axis": "z", "dir": -1 }
+    },
+    {
+      "id": "product-dive -> closer",
+      "cut_s": 26.0,
+      "cut_frame": 780,
+      "technique": "clean hold -> centered wordmark fade-up",
+      "exit": { "selector": "#beat-7-payoff", "axis": "z", "dir": 0 },
+      "entry": { "selector": "#closer-wordmark", "axis": "y", "dir": -1 }
+    }
+  ]
+}

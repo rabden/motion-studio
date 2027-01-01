@@ -1,3 +1,19 @@
+# Film workspaces & render artifacts
 films/*/node_modules/
+films/*/.remotion/
+films/*/out/
+films/*/reviews/tmp/
 films/*/out/*.mp4.tmp
+
+# Quarantined / unverified media (never commit raw untrusted audio)
+assets/audio/quarantine/
+
+# Python / Node / OS caches & temp files
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.tmp
+*.log
 .DS_Store
+Thumbs.db

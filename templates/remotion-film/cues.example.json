@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "fps": 30,
+  "duration_frames": 900,
+  "notes": "Single source of truth for SFX & BGM cues. Subtract each SFX file's sync_ms (from assets/catalog.json) when scheduling so the transient lands on the exact target frame. Avoid quarantined_unverified items in libs/video-shotcraft/assets/audio/.",
+  "bgm": {
+    "src": "libs/video-shotcraft/assets/audio/bgm/house-vibez.mp3",
+    "license": "Mixkit Free License",
+    "bpm": 123.0,
+    "phase_s": 0.0,
+    "volume": 0.34,
+    "fade_in_frames": 15,
+    "fade_out_frames": 45
+  },
+  "sfx": [
+    {
+      "frame": 0,
+      "src": "assets/audio/sfx/impact/aggressive-braam.mp3",
+      "volume": 0.7,
+      "sync_ms": 0,
+      "license": "CC0-1.0",
+      "comment": "Beat 1 opening hook impact on frame 0"
+    },
+    {
+      "frame": 42,
+      "src": "assets/audio/sfx/ui/ui-click.mp3",
+      "volume": 0.6,
+      "sync_ms": 0,
+      "license": "CC0-1.0",
+      "comment": "Beat 2 cursor bounce-click on primary action"
+    },
+    {
+      "frame": 115,
+      "src": "assets/audio/sfx/riser/airy-shimmer-riser.mp3",
+      "volume": 0.5,
+      "sync_ms": 0,
+      "license": "CC0-1.0",
+      "comment": "Build leading into the music drop on beat 3"
+    },
+    {
+      "frame": 129,
+      "src": "assets/audio/sfx/transition/air-whoosh.mp3",
+      "volume": 0.65,
+      "sync_ms": 0,
+      "license": "CC0-1.0",
+      "comment": "Object-to-object wipe into first product moment (drop at 4.3s)"
+    }
+  ]
+}

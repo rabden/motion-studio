@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1920, height=1080, initial-scale=1" />
+    <title>Motion Studio — Deterministic HTML/Playwright Stage</title>
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #0b0d12;
+        color: #f8fafc;
+        font-family: system-ui, -apple-system, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      /* Layers: #bg (stage bloom), #world (camera-transformed), #hud (screen-space overlays + cursor) */
+      /* CRITICAL: Never put `will-change: transform` on #world — causes blurry upscaling under zoom. */
+      #stage {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+      }
+      #bg, #world, #hud {
+        position: absolute;
+        inset: 0;
+      }
+      #world {
+        transform-origin: 0 0;
+      }
+      #hero {
+        position: absolute;
+        left: 960px;
+        top: 540px;
+        transform: translate(-50%, -50%);
+        font-size: 96px;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        white-space: nowrap;
+      }
+      #cursor {
+        position: absolute;
+        width: 32px;
+        height: 32px;
+        /* Hotspot matches assets/cursors-icons/arrow.svg (7.5px, 4.5px) */
+        transform-origin: 7.5px 4.5px;
+        pointer-events: none;
+        will-change: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="stage" data-duration="4" data-fps="60" data-width="1920" data-height="1080">
+      <div id="bg"></div>
+      <div id="world">
+        <div id="hero">Product Name</div>
+      </div>
+      <div id="hud">
+        <!-- Studio-original CC0 arrow cursor (no click ripples — bounce scale only!) -->
+        <svg id="cursor" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M7.5 4.5L24.5 16.5L16.2 17.7L12.5 25.5L7.5 4.5Z" fill="#0F172A" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Optional virtual clock injection BEFORE film script when Playwright evaluates the page:
+         See ../../skills/ref-reverse-engineer/scripts/inpage/clock.js (overrides Math.random, Date, rAF, timers). -->
+    <script>
+      "use strict";
+
+      const DURATION = 4.0;
+      const stage = document.getElementById("stage");
+      const world = document.getElementById("world");
+      const hero = document.getElementById("hero");
+      const cursor = document.getElementById("cursor");
+
+      // Pure-time closed-form damped spring (0 -> 1)
+      function stepR(tau, w = 24, z = 1.0) {
+        if (tau <= 0) return 0;
+        if (z >= 1) {
+          const x = w * tau;
+          return 1 - Math.exp(-x) * (1 + x);
+        }
+        const wd = w * Math.sqrt(1 - z * z);
+        return 1 - Math.exp(-z * w * tau) * (Math.cos(wd * tau) + (z * w / wd) * Math.sin(wd * tau));
+      }
+
+      const clamp = (v, lo = 0, hi = 1) => (v < lo ? lo : v > hi ? hi : v);
+      const logZoom = (a, b, p) => Math.exp(Math.log(a) + (Math.log(b) - Math.log(a)) * p);
+
+      // Ring's bounce-click rule: scale bounce only, NO ripple rings.
+      const cursorBounce = (t, tc, depth = 0.16, w = 0.045) =>
+        1 - depth * Math.exp(-(((t - tc) / w) ** 2));
+
+      /**
+       * Deterministic frame contract: given time `t` in seconds, paint the ENTIRE scene from scratch.
+       * Must be idempotent and safe to call in any order (backward, forward, random).
+       */
+      function seek(t) {
+        const ts = clamp(t, 0, DURATION);
+
+        // Camera: logarithmic zoom drift
+        const camP = stepR(ts, 1.4, 1.0);
+        const z = logZoom(0.92, 1.04, camP);
+        world.style.transform = `translate(960px, 540px) scale(${z}) translate(-960px, -540px)`;
+
+        // Hero entrance
+        const enter = stepR(ts - 0.15, 18, 0.9);
+        hero.style.opacity = String(clamp(enter));
+        hero.style.transform = `translate(-50%, calc(-50% + ${(1 - enter) * 28}px))`;
+
+        // Cursor glide + bounce click at t = 1.6s (zero ripple)
+        const move = stepR(ts - 0.6, 5.5, 1.0);
+        const cx = 1320 + (1010 - 1320) * move;
+        const cy = 780 + (555 - 780) * move;
+        const press = cursorBounce(ts, 1.6);
+        cursor.style.opacity = String(clamp(stepR(ts - 0.5, 14, 1.0)));
+        cursor.style.transform = `translate(${cx - 7.5}px, ${cy - 4.5}px) scale(${press})`;
+      }
+
+      window.seek = seek;
+      window.__duration = DURATION;
+      window.__ready = true;
+      seek(0);
+
+      // Manual preview only when ?play=1 is passed (never runs during headless capture)
+      if (new URLSearchParams(location.search).get("play") === "1") {
+        let start = null;
+        const loop = (now) => {
+          if (start === null) start = now;
+          seek(((now - start) / 1000) % DURATION);
+          requestAnimationFrame(loop);
+        };
+        requestAnimationFrame(loop);
+      }
+    </script>
+  </body>
+</html>
