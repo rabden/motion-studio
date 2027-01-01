@@ -22,7 +22,6 @@ def probe_video(path: str) -> tuple[int, int, float]:
     out = subprocess.run(
         [
             "ffprobe",
-            "-nostdin",
             "-v",
             "error",
             "-select_streams",
