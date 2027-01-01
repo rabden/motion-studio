@@ -19,6 +19,7 @@ import { cameraAt, mix, ramp, screen, windowAt } from "./camera";
 function Title({ frame }: { frame: number }) {
   const { w, open, expand } = windowAt(frame);
   const gap = w / 2 + 14 + open * 12;
+  const exit = ramp(frame, 110, 131);
   const words = [
     { text: "Browse the", x: -gap - 256, from: -4 },
     { text: "halal", x: gap + 102, from: 10 },
@@ -28,6 +29,8 @@ function Title({ frame }: { frame: number }) {
     <AbsoluteFill
       style={{
         transform: `scale(${0.974 + 0.026 * ramp(frame, 0, 63) + expand * 0.12})`,
+        filter: exit ? `blur(${exit * 15}px)` : undefined,
+        opacity: 1 - exit,
         whiteSpace: "nowrap",
       }}
     >
@@ -176,9 +179,18 @@ function Stage({ frame }: { frame: number }) {
       />
       <Phone camera={camera}>
         {camera.launch < 1 && (
-          <Home reveal={ramp(frame, 151, 172)} press={camera.press} />
+          <Home
+            reveal={ramp(frame, 151, 172) * (1 - ramp(frame, 252, 258))}
+            press={camera.press}
+          />
         )}
-        {frame >= 252 && <Feed launch={camera.launch} scroll={camera.scroll} />}
+        {camera.aperture > 0 && (
+          <Feed
+            aperture={camera.aperture}
+            launch={camera.launch}
+            scroll={camera.scroll}
+          />
+        )}
       </Phone>
     </AbsoluteFill>
   );

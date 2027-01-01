@@ -393,11 +393,19 @@ function Discussion() {
 
 // The web page is revealed from the pressed tile. Its crop and the camera
 // share the same interpolation, so the traveler's post never slides off it.
-export function Feed({ launch, scroll }: { launch: number; scroll: number }) {
-  const half = (shortcut.size * 1.05) / 2;
+export function Feed({
+  aperture,
+  launch,
+  scroll,
+}: {
+  aperture: number;
+  launch: number;
+  scroll: number;
+}) {
+  const half = (shortcut.size * 1.05 * aperture) / 2;
   const dx = (shortcut.x - center.x) * (1 - launch);
   const dy = (shortcut.y - feedLayout.focalY) * (1 - launch);
-  const vertical = mix(half, center.y + 40, launch * launch);
+  const vertical = mix(half, center.y + 40, launch * (0.32 + 0.68 * launch));
   const horizontal = mix(half, center.x, launch);
   return (
     <AbsoluteFill
