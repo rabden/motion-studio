@@ -66,6 +66,7 @@ if [ -n "$PY" ] && $PY -c 'import sys; sys.exit(sys.version_info < (3,9))' 2>/de
     ok "optional Python libs (scipy, matplotlib, PIL, cv2)"
   else
     warn "optional Python libs missing: ${opt_missing[*]} (needed for tools/ref/ CV & audio-map plots)"
+    cmds+=("$PY -m pip install ${U}--break-system-packages -r tools/requirements-optional.txt || $PY -m pip install ${U}-r tools/requirements-optional.txt")
   fi
 else
   need "Python 3.9+ (audio tools)" "$(pkg python python3-pip python3-pip python-pip python3-pip Python.Python.3.12)"

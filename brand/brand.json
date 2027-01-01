@@ -1,0 +1,1084 @@
+{
+ "url": "https://remocn.dev",
+ "finalUrl": "https://remocn.dev/",
+ "capturedAt": "2027-01-01T13:26:35.561Z",
+ "viewport": {
+  "w": 1920,
+  "h": 1080
+ },
+ "docHeight": 6606,
+ "name": "Remocn",
+ "title": "Remocn - shadcn/ui for Remotion: AI-made product demo videos",
+ "description": "Remocn is shadcn/ui for video: a shadcn registry of 935 MIT-licensed Remotion components. Your AI agent turns them into a product demo video.",
+ "tagline": "You want the video, not the ordeal",
+ "lang": "en",
+ "themeColorMeta": null,
+ "colorSchemeMeta": null,
+ "manifest": null,
+ "copy": {
+  "h1": [
+   "You want the video, not the ordeal"
+  ],
+  "h2": [
+   "How it works The whole setup is one session.",
+   "shadcn/ui for video Seven kinds of building blocks. Your agent puts them on the timeline.",
+   "Why Remocn Every other way costs you something.",
+   "Loved by builders In their own words, on X.",
+   "Your product deserves better than a screen recording."
+  ],
+  "h3": [
+   "Typography",
+   "Transitions",
+   "Captions",
+   "Numbers",
+   "Product scenes",
+   "Logo stings",
+   "Backgrounds that move.",
+   "No After Effects"
+  ],
+  "heroLine": "You want the video, not the ordeal",
+  "ctas": [
+   {
+    "text": "Get started",
+    "bg": "#0e1012",
+    "color": "#fafafa",
+    "border": null,
+    "radius": 10,
+    "filled": true,
+    "inHeader": true,
+    "inHero": true,
+    "top": 31,
+    "w": 108,
+    "h": 30
+   },
+   {
+    "text": "See what ships",
+    "bg": "#e4e5e7",
+    "color": "#0e1012",
+    "border": null,
+    "radius": 16,
+    "filled": true,
+    "inHeader": false,
+    "inHero": true,
+    "top": 577,
+    "w": 167,
+    "h": 54
+   },
+   {
+    "text": "Make your first video →",
+    "bg": "#0e1012",
+    "color": "#fafafa",
+    "border": null,
+    "radius": 16,
+    "filled": true,
+    "inHeader": false,
+    "inHero": true,
+    "top": 577,
+    "w": 235,
+    "h": 54
+   },
+   {
+    "text": "Liquid Metal",
+    "bg": "#f4f4f5",
+    "color": "#0e1012",
+    "border": null,
+    "radius": 12,
+    "filled": true,
+    "inHeader": false,
+    "inHero": true,
+    "top": 1025,
+    "w": 168,
+    "h": 36
+   },
+   {
+    "text": "Aa Aa Aa Soft Blur In",
+    "bg": "#f4f4f5",
+    "color": "#0e1012",
+    "border": null,
+    "radius": 12,
+    "filled": true,
+    "inHeader": false,
+    "inHero": true,
+    "top": 1025,
+    "w": 162,
+    "h": 36
+   },
+   {
+    "text": "Zoom Blur",
+    "bg": "#f4f4f5",
+    "color": "#0e1012",
+    "border": null,
+    "radius": 12,
+    "filled": true,
+    "inHeader": false,
+    "inHero": true,
+    "top": 1025,
+    "w": 143,
+    "h": 36
+   },
+   {
+    "text": "Karaoke",
+    "bg": "#f4f4f5",
+    "color": "#0e1012",
+    "border": null,
+    "radius": 12,
+    "filled": true,
+    "inHeader": false,
+    "inHero": true,
+    "top": 1025,
+    "w": 137,
+    "h": 36
+   },
+   {
+    "text": "Read all posts",
+    "bg": "#e4e5e7",
+    "color": "#0e1012",
+    "border": null,
+    "radius": 14,
+    "filled": true,
+    "inHeader": false,
+    "inHero": false,
+    "top": 5699,
+    "w": 167,
+    "h": 48
+   },
+   {
+    "text": "Browse 900+ blocks →",
+    "bg": "#a800b7",
+    "color": "#ffffff",
+    "border": null,
+    "radius": 14,
+    "filled": true,
+    "inHeader": false,
+    "inHero": false,
+    "top": 3695,
+    "w": 214,
+    "h": 50
+   },
+   {
+    "text": "Star on GitHub",
+    "bg": "#0e1012",
+    "color": "#fafafa",
+    "border": null,
+    "radius": 16,
+    "filled": true,
+    "inHeader": false,
+    "inHero": false,
+    "top": 6237,
+    "w": 162,
+    "h": 54
+   }
+  ],
+  "nav": [
+   "emocn",
+   "Docs",
+   "Components",
+   "Templates",
+   "Showcases",
+   "Sponsors",
+   "GitHub 2.4k",
+   "Healthy 98.8"
+  ],
+  "sentences": [
+   "Remocn is shadcn/ui for video. Describe your product to your AI agent, and it builds the demo video from ready-made pieces while you watch in the browser.",
+   "An agent, an empty folder and a single prompt. You describe, it builds, you watch it happen.",
+   "1 $ mkdir acme-launch && cd acme-launch && claude",
+   "2 › Set up a new Remotion video project in this folder, then install the Remocn agent skill: npx skills add Remocn/remocn --yes. When you're done, start the preview studio. ✓ Remotion project created ✓ Remocn skill installed ✓ Preview studio running",
+   "3 ▸ localhost:3000 opened in your browser Ship it on Tuesday. 0s 4s 8s 13s 0:04 / 0:13",
+   "And three rounds of “can we make it pop more”.",
+   "The animation is already built and timed. You react to the result.",
+   "No After Effects Nothing to install, nothing to learn. If you can describe it, you can make it. Compare After Effects alternatives"
+  ]
+ },
+ "colors": {
+  "theme": "light",
+  "monochrome": false,
+  "ground": [
+   {
+    "hex": "#f8f8f8",
+    "share": 0.805,
+    "sources": [
+     "pixels",
+     "dom"
+    ]
+   },
+   {
+    "hex": "#0d0b10",
+    "share": 0.075,
+    "sources": [
+     "pixels",
+     "dom"
+    ]
+   }
+  ],
+  "ink": {
+   "hex": "#0e1012",
+   "contrastOnGround": 17.95,
+   "source": "computed colour of the largest heading (h1 \"You want the video, not the ordeal You want the video, not t\", 124px)"
+  },
+  "inkSoft": null,
+  "accentCandidates": {
+   "note": "saturated colours sampled from imagery (a CSS/DOM accent exists, these are extra)",
+   "items": [
+    {
+     "hex": "#ab62b8",
+     "file": "media/02.jpg",
+     "share": 0.14807,
+     "sharePct": 14.81
+    },
+    {
+     "hex": "#571276",
+     "file": "media/01.jpg",
+     "share": 0.12575,
+     "sharePct": 12.57
+    },
+    {
+     "hex": "#752599",
+     "file": "media/02.jpg",
+     "share": 0.11692,
+     "sharePct": 11.69
+    },
+    {
+     "hex": "#ffe17f",
+     "file": "media/04.jpg",
+     "share": 0.02232,
+     "sharePct": 2.23
+    }
+   ]
+  },
+  "inkMuted": {
+   "hex": "#818a8e",
+   "contrastOnGround": 3.32
+  },
+  "accents": [
+   {
+    "hex": "#a800b7",
+    "role": "accent (primary)",
+    "score": 205,
+    "sources": [
+     "css var --color-fd-primary",
+     "css var --primary",
+     "css var --sidebar-primary",
+     "button",
+     "background"
+    ]
+   },
+   {
+    "hex": "#0e1012",
+    "role": "accent 2",
+    "score": 30,
+    "sources": [
+     "CTA background"
+    ]
+   }
+  ],
+  "ctaBg": "#0e1012",
+  "link": "#0e1012",
+  "palette": [
+   {
+    "hex": "#f8f8f8",
+    "role": "ground (light theme)",
+    "share": 0.805
+   },
+   {
+    "hex": "#0d0b10",
+    "role": "surface/ground 2",
+    "share": 0.075
+   },
+   {
+    "hex": "#0e1012",
+    "role": "ink (headline / logo ink)",
+    "contrast": 18
+   },
+   {
+    "hex": "#818a8e",
+    "role": "ink muted",
+    "contrast": 3.3
+   },
+   {
+    "hex": "#a800b7",
+    "role": "accent (primary)",
+    "sources": [
+     "css var --color-fd-primary",
+     "css var --primary",
+     "css var --sidebar-primary",
+     "button",
+     "background"
+    ]
+   }
+  ],
+  "pixelPalette": [
+   {
+    "hex": "#f8f8f8",
+    "share": 0.751
+   },
+   {
+    "hex": "#0d0b10",
+    "share": 0.072
+   },
+   {
+    "hex": "#dfdfdf",
+    "share": 0.026
+   },
+   {
+    "hex": "#452049",
+    "share": 0.025
+   },
+   {
+    "hex": "#bcbdbe",
+    "share": 0.021
+   },
+   {
+    "hex": "#240a2d",
+    "share": 0.02
+   },
+   {
+    "hex": "#5c3263",
+    "share": 0.017
+   },
+   {
+    "hex": "#a5a3a7",
+    "share": 0.009
+   },
+   {
+    "hex": "#848088",
+    "share": 0.007
+   },
+   {
+    "hex": "#58555a",
+    "share": 0.006
+   }
+  ],
+  "domBackgrounds": [
+   {
+    "hex": "#fafafa",
+    "share": 0.646
+   },
+   {
+    "hex": "#ffffff",
+    "share": 0.124
+   },
+   {
+    "hex": "#eff0f1",
+    "share": 0.049
+   },
+   {
+    "hex": "#0e1012",
+    "share": 0.044
+   },
+   {
+    "hex": "#a0589d",
+    "share": 0.037
+   },
+   {
+    "hex": "#f4f4f5",
+    "share": 0.023
+   },
+   {
+    "hex": "#1a1446",
+    "share": 0.018
+   },
+   {
+    "hex": "#070507",
+    "share": 0.012
+   },
+   {
+    "hex": "#e9e9ea",
+    "share": 0.012
+   },
+   {
+    "hex": "#08040a",
+    "share": 0.009
+   }
+  ],
+  "textColors": [
+   {
+    "hex": "#0e1012",
+    "share": 0.579
+   },
+   {
+    "hex": "#818a8e",
+    "share": 0.084
+   },
+   {
+    "hex": "#57646a",
+    "share": 0.08
+   },
+   {
+    "hex": "#4a5054",
+    "share": 0.072
+   },
+   {
+    "hex": "#ffffff",
+    "share": 0.049
+   },
+   {
+    "hex": "#3a3f43",
+    "share": 0.044
+   },
+   {
+    "hex": "#fafafa",
+    "share": 0.027
+   },
+   {
+    "hex": "#2a2e31",
+    "share": 0.025
+   }
+  ],
+  "cssVars": [
+   {
+    "name": "--color-fd-background",
+    "value": "#fafafa",
+    "hex": "#fafafa"
+   },
+   {
+    "name": "--color-fd-foreground",
+    "value": "#0e1012",
+    "hex": "#0e1012"
+   },
+   {
+    "name": "--color-fd-muted",
+    "value": "#f4f4f5",
+    "hex": "#f4f4f5"
+   },
+   {
+    "name": "--color-fd-muted-foreground",
+    "value": "#57646a",
+    "hex": "#57646a"
+   },
+   {
+    "name": "--color-fd-popover",
+    "value": "#fff",
+    "hex": "#ffffff"
+   },
+   {
+    "name": "--color-fd-popover-foreground",
+    "value": "#0e1012",
+    "hex": "#0e1012"
+   },
+   {
+    "name": "--color-fd-card",
+    "value": "#fff",
+    "hex": "#ffffff"
+   },
+   {
+    "name": "--color-fd-card-foreground",
+    "value": "#0e1012",
+    "hex": "#0e1012"
+   },
+   {
+    "name": "--color-fd-primary",
+    "value": "#a800b7",
+    "hex": "#a800b7"
+   },
+   {
+    "name": "--color-fd-primary-foreground",
+    "value": "#fff",
+    "hex": "#ffffff"
+   },
+   {
+    "name": "--color-fd-secondary",
+    "value": "#e4e5e7",
+    "hex": "#e4e5e7"
+   },
+   {
+    "name": "--color-fd-secondary-foreground",
+    "value": "#0e1012",
+    "hex": "#0e1012"
+   },
+   {
+    "name": "--color-fd-accent",
+    "value": "#f4f4f5",
+    "hex": "#f4f4f5"
+   },
+   {
+    "name": "--color-fd-accent-foreground",
+    "value": "#0e1012",
+    "hex": "#0e1012"
+   },
+   {
+    "name": "--color-fd-ring",
+    "value": "#57646a",
+    "hex": "#57646a"
+   },
+   {
+    "name": "--background",
+    "value": "#fafafa",
+    "hex": "#fafafa"
+   },
+   {
+    "name": "--foreground",
+    "value": "#0e1012",
+    "hex": "#0e1012"
+   },
+   {
+    "name": "--card",
+    "value": "#fff",
+    "hex": "#ffffff"
+   },
+   {
+    "name": "--card-foreground",
+    "value": "#0e1012",
+    "hex": "#0e1012"
+   },
+   {
+    "name": "--popover",
+    "value": "#fff",
+    "hex": "#ffffff"
+   },
+   {
+    "name": "--popover-foreground",
+    "value": "#0e1012",
+    "hex": "#0e1012"
+   },
+   {
+    "name": "--primary",
+    "value": "#a800b7",
+    "hex": "#a800b7"
+   },
+   {
+    "name": "--primary-foreground",
+    "value": "#fff",
+    "hex": "#ffffff"
+   },
+   {
+    "name": "--secondary",
+    "value": "#e4e5e7",
+    "hex": "#e4e5e7"
+   },
+   {
+    "name": "--secondary-foreground",
+    "value": "#0e1012",
+    "hex": "#0e1012"
+   },
+   {
+    "name": "--muted",
+    "value": "#f4f4f5",
+    "hex": "#f4f4f5"
+   },
+   {
+    "name": "--muted-foreground",
+    "value": "#57646a",
+    "hex": "#57646a"
+   },
+   {
+    "name": "--accent",
+    "value": "#f4f4f5",
+    "hex": "#f4f4f5"
+   },
+   {
+    "name": "--accent-foreground",
+    "value": "#0e1012",
+    "hex": "#0e1012"
+   },
+   {
+    "name": "--destructive",
+    "value": "lab(48.4493% 77.4328 61.5452)",
+    "hex": "#e7000b"
+   },
+   {
+    "name": "--ring",
+    "value": "#57646a",
+    "hex": "#57646a"
+   },
+   {
+    "name": "--chart-1",
+    "value": "lab(85.1957% -1.8006 -1.71063)",
+    "hex": "#d0d6d8"
+   },
+   {
+    "name": "--chart-2",
+    "value": "lab(49.1145% -5.80183 -4.41525)",
+    "hex": "#67787c"
+   },
+   {
+    "name": "--chart-3",
+    "value": "lab(36.3261% -4.71437 -3.54635)",
+    "hex": "#4b585b"
+   },
+   {
+    "name": "--chart-4",
+    "value": "lab(27.9503% -4.0026 -3.35106)",
+    "hex": "#394447"
+   },
+   {
+    "name": "--chart-5",
+    "value": "lab(15.9728% -2.89693 -2.50866)",
+    "hex": "#22292b"
+   },
+   {
+    "name": "--sidebar",
+    "value": "#fafafa",
+    "hex": "#fafafa"
+   },
+   {
+    "name": "--sidebar-foreground",
+    "value": "#0e1012",
+    "hex": "#0e1012"
+   },
+   {
+    "name": "--sidebar-primary",
+    "value": "#a800b7",
+    "hex": "#a800b7"
+   },
+   {
+    "name": "--sidebar-primary-foreground",
+    "value": "#fff",
+    "hex": "#ffffff"
+   },
+   {
+    "name": "--sidebar-accent",
+    "value": "#f4f4f5",
+    "hex": "#f4f4f5"
+   },
+   {
+    "name": "--sidebar-accent-foreground",
+    "value": "#0e1012",
+    "hex": "#0e1012"
+   },
+   {
+    "name": "--sidebar-ring",
+    "value": "#9aa3a7",
+    "hex": "#9aa3a7"
+   },
+   {
+    "name": "--code",
+    "value": "#f4f4f5",
+    "hex": "#f4f4f5"
+   },
+   {
+    "name": "--code-foreground",
+    "value": "#0e1012",
+    "hex": "#0e1012"
+   },
+   {
+    "name": "--code-highlight",
+    "value": "#e4e5e7",
+    "hex": "#e4e5e7"
+   },
+   {
+    "name": "--code-number",
+    "value": "#6b7a80",
+    "hex": "#6b7a80"
+   },
+   {
+    "name": "--surface",
+    "value": "#fff",
+    "hex": "#ffffff"
+   },
+   {
+    "name": "--surface-muted",
+    "value": "#f4f4f5",
+    "hex": "#f4f4f5"
+   },
+   {
+    "name": "--surface-sunken",
+    "value": "#f2f2f4",
+    "hex": "#f2f2f4"
+   },
+   {
+    "name": "--tile",
+    "value": "#eff0f1",
+    "hex": "#eff0f1"
+   },
+   {
+    "name": "--capsule",
+    "value": "#e2e2e5bf",
+    "hex": "#e2e2e6"
+   },
+   {
+    "name": "--foreground-nav",
+    "value": "#1a1c1e",
+    "hex": "#1a1c1e"
+   },
+   {
+    "name": "--body",
+    "value": "#2a2e31",
+    "hex": "#2a2e31"
+   },
+   {
+    "name": "--body-muted",
+    "value": "#4a5054",
+    "hex": "#4a5054"
+   },
+   {
+    "name": "--paragraph",
+    "value": "#3a3f43",
+    "hex": "#3a3f43"
+   },
+   {
+    "name": "--title-muted",
+    "value": "#818a8e",
+    "hex": "#818a8e"
+   },
+   {
+    "name": "--subtle",
+    "value": "#646d71",
+    "hex": "#646d71"
+   },
+   {
+    "name": "--subtle-line",
+    "value": "#9aa3a7",
+    "hex": "#9aa3a7"
+   },
+   {
+    "name": "--inverse",
+    "value": "#fafafa",
+    "hex": "#fafafa"
+   }
+  ]
+ },
+ "fonts": {
+  "roles": {
+   "heading": {
+    "family": "geistSans, geistSansRest, \"geistSansRest Fallback\"",
+    "weight": "400",
+    "size": "124px",
+    "style": "normal",
+    "letterSpacing": "-6.2px",
+    "lineHeight": "124px",
+    "textTransform": "none",
+    "color": "#0e1012",
+    "primaryFamily": "geistSans",
+    "file": null,
+    "fileWeight": null
+   },
+   "body": {
+    "family": "geistSans, geistSansRest, \"geistSansRest Fallback\"",
+    "weight": "400",
+    "size": "20px",
+    "style": "normal",
+    "letterSpacing": "normal",
+    "lineHeight": "28px",
+    "textTransform": "none",
+    "color": "#2a2e31",
+    "primaryFamily": "geistSans",
+    "file": null,
+    "fileWeight": null
+   },
+   "button": {
+    "family": "geistSans, geistSansRest, \"geistSansRest Fallback\"",
+    "weight": "400",
+    "size": "14px",
+    "style": "normal",
+    "letterSpacing": "normal",
+    "lineHeight": "18px",
+    "textTransform": "none",
+    "color": "#fafafa",
+    "primaryFamily": "geistSans",
+    "file": null,
+    "fileWeight": null
+   },
+   "nav": {
+    "family": "geistSans, geistSansRest, \"geistSansRest Fallback\"",
+    "weight": "400",
+    "size": "16px",
+    "style": "normal",
+    "letterSpacing": "normal",
+    "lineHeight": "24px",
+    "textTransform": "none",
+    "color": "#0e1012",
+    "primaryFamily": "geistSans",
+    "file": null,
+    "fileWeight": null
+   }
+  },
+  "faces": [
+   {
+    "family": "geistSans",
+    "weight": "100 900",
+    "style": "normal",
+    "url": "https://remocn.dev/_next/static/media/Geist_core.p.1_2jywuj-y4qs.woff2",
+    "file": "fonts/geistsans-100-900.woff2",
+    "bytes": 26268,
+    "used": true,
+    "range": "U+20-7E, U+A0, U+B0, U+B1, U+B7, U+D7, U+2010-2015, U+2018-201E, U+2020-2022, U+2026, U+2030, U+2032-2033, U+2039-203A, U+20AC, U+2122, U+2190-2199, U+2212, U+221A, U+2248, U+2260, U+2264-2265, U+2318"
+   },
+   {
+    "family": "manrope",
+    "weight": "200 800",
+    "style": "normal",
+    "url": "https://remocn.dev/_next/static/media/Manrope_letters-s.p.0z-ws2f30z3qm.woff2",
+    "file": "fonts/manrope-200-800.woff2",
+    "bytes": 7076,
+    "used": true,
+    "range": null
+   },
+   {
+    "family": "paperMono",
+    "weight": "100 800",
+    "style": "normal",
+    "url": "https://remocn.dev/_next/static/media/PaperMono_core.p.1_ginxk-cl2vl.woff2",
+    "file": "fonts/papermono-100-800.woff2",
+    "bytes": 26140,
+    "used": true,
+    "range": "U+20-7E, U+A0, U+B0, U+B1, U+B7, U+D7, U+2010-2015, U+2018-201E, U+2020-2022, U+2026, U+2030, U+2032-2033, U+2039-203A, U+20AC, U+2122, U+2190-2199, U+2212, U+221A, U+2248, U+2260, U+2264-2265, U+2318"
+   },
+   {
+    "family": null,
+    "weight": "400",
+    "style": "normal",
+    "url": "https://remocn.dev/_next/static/media/797e433ab948586e-s.p.0r6juujl39pe6.woff2",
+    "file": "fonts/797e433ab948586e-s-p-0r6juujl39pe6-400.woff2",
+    "bytes": 23108,
+    "used": true
+   }
+  ],
+  "loadedByPage": [
+   {
+    "family": "Geist Mono",
+    "weight": "100 900",
+    "style": "normal",
+    "status": "unloaded"
+   },
+   {
+    "family": "Geist Mono",
+    "weight": "100 900",
+    "style": "normal",
+    "status": "unloaded"
+   },
+   {
+    "family": "Geist Mono",
+    "weight": "100 900",
+    "style": "normal",
+    "status": "unloaded"
+   },
+   {
+    "family": "Geist Mono",
+    "weight": "100 900",
+    "style": "normal",
+    "status": "unloaded"
+   },
+   {
+    "family": "Geist Mono",
+    "weight": "100 900",
+    "style": "normal",
+    "status": "unloaded"
+   },
+   {
+    "family": "Geist Mono",
+    "weight": "100 900",
+    "style": "normal",
+    "status": "unloaded"
+   },
+   {
+    "family": "Geist Mono Fallback",
+    "weight": "normal",
+    "style": "normal",
+    "status": "unloaded"
+   },
+   {
+    "family": "geistSans",
+    "weight": "100 900",
+    "style": "normal",
+    "status": "loaded"
+   },
+   {
+    "family": "geistSansRest",
+    "weight": "100 900",
+    "style": "normal",
+    "status": "unloaded"
+   },
+   {
+    "family": "geistSansRest Fallback",
+    "weight": "normal",
+    "style": "normal",
+    "status": "error"
+   },
+   {
+    "family": "manrope",
+    "weight": "200 800",
+    "style": "normal",
+    "status": "loaded"
+   },
+   {
+    "family": "manrope Fallback",
+    "weight": "normal",
+    "style": "normal",
+    "status": "unloaded"
+   },
+   {
+    "family": "paperMono",
+    "weight": "100 800",
+    "style": "normal",
+    "status": "loaded"
+   },
+   {
+    "family": "paperMonoRest",
+    "weight": "100 800",
+    "style": "normal",
+    "status": "unloaded"
+   },
+   {
+    "family": "paperMonoRest Fallback",
+    "weight": "normal",
+    "style": "normal",
+    "status": "error"
+   }
+  ],
+  "mostUsed": [
+   {
+    "key": "geistSans|400",
+    "weight": 120362
+   },
+   {
+    "key": "paperMono|400",
+    "weight": 5547
+   },
+   {
+    "key": "geistSans|500",
+    "weight": 3030
+   },
+   {
+    "key": "manrope|600",
+    "weight": 205
+   },
+   {
+    "key": "geistSans|700",
+    "weight": 48
+   }
+  ],
+  "platformFonts": {
+   "h1": [
+    {
+     "family": "Geist",
+     "custom": true,
+     "glyphs": 34
+    }
+   ],
+   "body": [
+    {
+     "family": "Geist",
+     "custom": true,
+     "glyphs": 15
+    }
+   ]
+  }
+ },
+ "logo": {
+  "file": "logo/logo.svg",
+  "kind": "svg",
+  "source": "inline svg (logo-attr,home-link,header,top)",
+  "fills": [
+   "#0e1012"
+  ],
+  "onDark": false,
+  "favicon": "logo/favicon.svg",
+  "appIcon": null,
+  "text": null,
+  "candidates": [
+   {
+    "score": 14,
+    "why": [
+     "logo-attr",
+     "home-link",
+     "header",
+     "top"
+    ],
+    "members": [
+     "svg 14x15"
+    ],
+    "lockup": false
+   },
+   {
+    "score": 5,
+    "why": [
+     "header",
+     "top"
+    ],
+    "members": [
+     "svg 14x14"
+    ],
+    "lockup": false
+   },
+   {
+    "score": 5,
+    "why": [
+     "header",
+     "top"
+    ],
+    "members": [
+     "svg 18x18"
+    ],
+    "lockup": false
+   },
+   {
+    "score": 3,
+    "why": [
+     "logo-attr",
+     "home-link"
+    ],
+    "members": [
+     "svg 16x17"
+    ],
+    "lockup": false
+   }
+  ]
+ },
+ "ogImage": "media/og-image.png",
+ "screens": [
+  {
+   "file": "screens/01.jpg",
+   "scrollY": 0
+  },
+  {
+   "file": "screens/02.jpg",
+   "scrollY": 1105
+  },
+  {
+   "file": "screens/03.jpg",
+   "scrollY": 2210
+  },
+  {
+   "file": "screens/04.jpg",
+   "scrollY": 3316
+  },
+  {
+   "file": "screens/05.jpg",
+   "scrollY": 4421
+  },
+  {
+   "file": "screens/06.jpg",
+   "scrollY": 5526
+  }
+ ],
+ "media": [
+  {
+   "file": "media/01.jpg",
+   "kind": "img",
+   "src": "https://remocn.dev/landing/shader-cta.avif",
+   "alt": null,
+   "w": 1320,
+   "h": 560
+  },
+  {
+   "file": "media/02.jpg",
+   "kind": "canvas",
+   "src": null,
+   "alt": null,
+   "w": 1320,
+   "h": 560
+  },
+  {
+   "file": "media/03.jpg",
+   "kind": "video",
+   "src": "https://remocn.dev/landing/clips/bento-typography-918.81b3cde2.av1.mp4",
+   "alt": null,
+   "w": 564,
+   "h": 318
+  },
+  {
+   "file": "media/04.jpg",
+   "kind": "video",
+   "src": "https://remocn.dev/landing/clips/bento-product-scenes-918.236f4a09.av1.mp4",
+   "alt": null,
+   "w": 564,
+   "h": 318
+  }
+ ],
+ "mediaDropped": [],
+ "warnings": [
+  "heading font \"geistSans\" has no downloadable file (system font or blocked)",
+  "body font \"geistSans\" has no downloadable file (system font or blocked)"
+ ]
+}

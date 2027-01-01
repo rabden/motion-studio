@@ -32,7 +32,7 @@ PY
 )
 
 # Auto-detect source fps via ffprobe (fallback to 30 if unknown)
-src_fps=$(ffprobe -nostdin -v error -select_streams v:0 -show_entries stream=r_frame_rate -of csv=p=0 "$f" 2>/dev/null | head -n1 || true)
+src_fps=$(ffprobe -v error -select_streams v:0 -show_entries stream=r_frame_rate -of csv=p=0 "$f" 2>/dev/null | head -n1 || true)
 fps_val=$(python3 - "$src_fps" <<'PY'
 import sys
 raw = sys.argv[1].strip()

@@ -135,7 +135,7 @@ Each writes `reviews/critique-<lens>.md` with timestamped, ranked changes. Merge
 - *Optional helpers:* `skills/lottie-motion/references/troubleshooting.md` (motion smell → fix lookup) and `python3 tools/qa/blind_review.py` (blind side-by-side A/B HTML review of vN vs vN+1).
 
 **Gate 6. Sound, formats, export.**
-- SFX from `libs/video-shotcraft/assets/audio/sfx/<category>/`, music from `assets/audio/bgm/` or another licensed source. Read `libs/video-shotcraft/references/sound-design.md` and `music-beat-sync.md`.
+- SFX from `libs/video-shotcraft/assets/audio/sfx/<category>/`, music from `libs/video-shotcraft/assets/audio/bgm/` or another licensed source. Read `libs/video-shotcraft/references/sound-design.md` and `music-beat-sync.md`.
 - Pick music with a build, a drop and an ending (examples: 118-138 BPM); fit BPM and phase with `tools/analyse-audio.py`; put the drop on the first product moment (v09 drops at 4.3 s on the first prompt); cuts on onsets (examples: 57-100% within 70 ms).
 - One SFX per visual event at its frame, in one `{from, src, volume}` table with a comment per event; music about 0.34 with fades; render a with-music and a no-music version.
 - Master about -14 LUFS, true peak -1.5 dBTP; check on a phone speaker.

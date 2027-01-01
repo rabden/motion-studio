@@ -49,7 +49,6 @@ def analyse_file(path: str, tmpdir: str, cuts_dir: str) -> dict:
     probe = subprocess.run(
         [
             "ffprobe",
-            "-nostdin",
             "-v",
             "error",
             "-select_streams",

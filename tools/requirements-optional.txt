@@ -1,0 +1,18 @@
+# Extended studio toolkits: image/plot/CV helpers used by the QA, reference and
+# audio-map tools. Not needed to render a film, but Gate 4/5 tooling degrades
+# without them (tools/qa/{alive,uibbox,inkspan}.py, tools/ref/{burst,compare,
+# camtrack,gradfit,lightmap,paper_cutout}.py, audio-map.png plots).
+#
+#   python3 -m pip install --user -r tools/requirements.txt -r tools/requirements-optional.txt
+#
+# opencv-python-headless rather than opencv-python: these tools read and write
+# frames, they never open a window, and the headless wheel skips the GUI stack.
+scipy>=1.11
+matplotlib>=3.7
+pillow>=10.0
+opencv-python-headless>=4.8
+
+# Deliberately not installed by default: playwright pulls browser binaries
+# (~300 MB) and is only needed for the HTML+Playwright renderer
+# (skills/hyperframe-html/) or tools/qa/look.py. Add it when a film uses them.
+# playwright>=1.45
