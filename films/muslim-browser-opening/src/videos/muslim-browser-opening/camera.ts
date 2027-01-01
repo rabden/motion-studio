@@ -76,7 +76,7 @@ export function cameraAt(f: number) {
   const coast = ramp(f, 415, 456, swipe);
   const alps = ramp(f, 492, 522, swipe);
   const tilt = ramp(f, 413, 489, Easing.inOut(Easing.sin));
-  const leave = ramp(f, 550, 595, Easing.bezier(0.55, 0, 0.15, 1));
+  const leave = ramp(f, 552, 595, Easing.bezier(0.55, 0, 0.15, 1));
   const scroll = (coast + alps) * feedLayout.stride;
   const homeScale = mix(Math.max(0.5, w / 358), 0.74, reveal) + 4.65 * zoom;
   const photoScale = mix(homeScale + 1.2 * dive, 3.64, pair) - 0.25 * push;

@@ -180,7 +180,8 @@ function Stage({ frame }: { frame: number }) {
       <Phone camera={camera}>
         {camera.launch < 1 && (
           <Home
-            reveal={ramp(frame, 151, 172) * (1 - ramp(frame, 252, 258))}
+            reveal={ramp(frame, 151, 172)}
+            appsOpacity={1 - ramp(frame, 250, 255)}
             press={camera.press}
           />
         )}

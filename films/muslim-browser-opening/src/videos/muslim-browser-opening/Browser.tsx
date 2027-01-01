@@ -230,7 +230,15 @@ const apps = [
   ["Add", <Plus key="add" strokeWidth={1.6} size={22} />],
 ] as const;
 
-export function Home({ press, reveal }: { press: number; reveal: number }) {
+export function Home({
+  press,
+  reveal,
+  appsOpacity,
+}: {
+  press: number;
+  reveal: number;
+  appsOpacity: number;
+}) {
   return (
     <AbsoluteFill style={{ color: "white" }}>
       <Img
@@ -309,6 +317,7 @@ export function Home({ press, reveal }: { press: number; reveal: number }) {
               fontSize: 14.5,
               fontWeight: 600,
               marginBottom: 18,
+              opacity: appsOpacity,
             }}
           >
             <div
@@ -329,6 +338,7 @@ export function Home({ press, reveal }: { press: number; reveal: number }) {
               display: "grid",
               gridTemplateColumns: "repeat(4,1fr)",
               gap: "16px 12px",
+              opacity: appsOpacity,
             }}
           >
             {apps.map(([name, icon]) => (
