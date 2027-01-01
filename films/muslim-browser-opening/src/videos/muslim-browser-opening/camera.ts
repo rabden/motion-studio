@@ -70,7 +70,7 @@ export function cameraAt(f: number) {
   const dive = ramp(f, 251, 259, Easing.inOut(Easing.sin));
   const pair = ramp(f, 259, 278, Easing.bezier(0.4, 0, 0.16, 1));
   const push = ramp(f, 263, 328, Easing.inOut(Easing.sin));
-  const read = ramp(f, 315, 359, Easing.bezier(0.57, 0.01, 0.18, 1));
+  const read = ramp(f, 304, 359, Easing.bezier(0.54, 0.03, 0.22, 1));
   const approach = ramp(f, 361, 417, Easing.inOut(Easing.sin));
   const swipe = Easing.bezier(0.34, 0, 0.14, 1);
   const coast = ramp(f, 415, 456, swipe);
@@ -80,11 +80,11 @@ export function cameraAt(f: number) {
   const scroll = (coast + alps) * feedLayout.stride;
   const homeScale = mix(Math.max(0.5, w / 358), 0.74, reveal) + 4.65 * zoom;
   const photoScale = mix(homeScale + 1.2 * dive, 3.64, pair) - 0.25 * push;
-  // Land between rows: masthead through actions on the ferry, just the
+  // Land between rows: URL through actions on the ferry, just the
   // caption and reactions on the coast, then the complete hiking post.
-  const ferryScale = mix(photoScale, 1.42 + 0.014 * approach, read);
+  const ferryScale = mix(photoScale, 1.295 + 0.006 * approach, read);
   const feedScale = mix(mix(ferryScale, 2.38, coast), 1.825, alps);
-  const ferryY = mix(feedLayout.focalY, 339 - approach, read);
+  const ferryY = mix(feedLayout.focalY, 310 - approach, read);
   const feedY = mix(mix(ferryY, feedLayout.focalY, coast), 389, alps);
   return {
     shift: 32 * (1 - expand),
@@ -97,12 +97,12 @@ export function cameraAt(f: number) {
     scale: mix(feedScale, 0.735, leave),
     roll: mix(
       (-7 + 10 * glide) * reveal,
-      (-0.8 + 0.85 * push - 1.05 * read + 3 * tilt - 3 * alps) * (1 - leave),
+      (-0.8 + 0.85 * push - 0.75 * read + 2.7 * tilt - 3 * alps) * (1 - leave),
       launch,
     ),
     yaw: mix(
       (-21 + 32 * glide) * reveal,
-      (1 - 6 * read + 12 * tilt - 11 * alps) * (1 - leave),
+      (1 - 5 * read + 11 * tilt - 11 * alps) * (1 - leave),
       launch,
     ),
     pitch: mix(
