@@ -21,3 +21,14 @@ Replace them with original travel imagery and illustrative social posts.
 The simulated feed demonstrates the visual outcome, not inference, live data,
 endorsement, speed or accuracy. The protected areas must be part of the
 source photos, not a transient layer that could lag a scroll.
+
+## Chapter two — eyes, then ears
+
+Continue from the opening’s last phone pose. Master 10.00–31.80 s, local frames
+0–1307, same 60 fps stage. The picture follows the master’s own lines: the feed
+keeps scrolling and one companion stays covered, then “Now listen.” and a
+YouTube video whose music caption leaves when Remove Music (Beta) turns on.
+The browser sheet uses the v16 labels: Blur Haram, Masjid Mode, Private Mode,
+Desktop Mode, Remove Music (Beta). Posts, counts and captions are illustrative.
+No new music, no lockup, no claim about speed or accuracy. Hold the cleared
+player for the pause before the next chapter.

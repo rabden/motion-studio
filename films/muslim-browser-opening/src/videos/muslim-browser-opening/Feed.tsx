@@ -46,6 +46,15 @@ const posts = [
     comments: "63",
     shares: "18",
   },
+  {
+    image: "pier-evening",
+    name: "Yusuf Rahman",
+    time: "6h",
+    caption: "Blue hour on the harbor pier.",
+    likes: "1.6K",
+    comments: "74",
+    shares: "31",
+  },
 ];
 const blue = "#0866ff";
 const gray = "#65676b";
@@ -397,10 +406,12 @@ export function Feed({
   aperture,
   launch,
   scroll,
+  harbor = false,
 }: {
   aperture: number;
   launch: number;
   scroll: number;
+  harbor?: boolean;
 }) {
   const half = (shortcut.size * 1.05 * aperture) / 2;
   const dx = (shortcut.x - center.x) * (1 - launch);
@@ -424,12 +435,17 @@ export function Feed({
       <Masthead />
       <div style={{ overflow: "hidden", background: "#c9ccd1", flex: 1 }}>
         <div style={{ transform: `translateY(${-scroll}px)` }}>
-          {posts.map((post) => (
+          {posts.slice(0, 3).map((post) => (
             <div key={post.image} style={{ paddingTop: feedLayout.gutter }}>
               <Post post={post} />
             </div>
           ))}
           <Discussion />
+          {harbor && (
+            <div style={{ paddingTop: feedLayout.gutter }}>
+              <Post post={posts[3]} />
+            </div>
+          )}
         </div>
       </div>
       <Navigation />

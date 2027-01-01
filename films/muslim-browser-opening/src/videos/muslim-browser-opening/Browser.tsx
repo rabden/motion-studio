@@ -47,7 +47,13 @@ export function StatusBar() {
   );
 }
 
-export function Navigation({ home = false }: { home?: boolean }) {
+export function Navigation({
+  home = false,
+  menuPress = 1,
+}: {
+  home?: boolean;
+  menuPress?: number;
+}) {
   return (
     <div
       style={{
@@ -94,7 +100,9 @@ export function Navigation({ home = false }: { home?: boolean }) {
         >
           8
         </div>
-        <Menu size={20} />
+        <div style={{ transform: `scale(${menuPress})` }}>
+          <Menu size={20} />
+        </div>
       </div>
       <div
         style={{
@@ -121,7 +129,20 @@ function FacebookIcon({ size = 37 }: { size?: number }) {
   );
 }
 
-export function AddressBar() {
+function YouTubeMark({ size = 23 }: { size?: number }) {
+  return (
+    <svg width={size} height={size * 0.72} viewBox="0 0 37 26">
+      <path
+        fill="#ff0033"
+        d="M3 2C6-.6 31-.6 34 2s3 19.4 0 22c-3 2.6-28 2.6-31 0S0 4.6 3 2"
+      />
+      <path fill="white" d="M15 7.5 25 13l-10 5.5Z" />
+    </svg>
+  );
+}
+
+export function AddressBar({ site = "facebook" }: { site?: "facebook" | "youtube" }) {
+  const youtube = site === "youtube";
   return (
     <div
       style={{
@@ -142,9 +163,9 @@ export function AddressBar() {
           fontWeight: 500,
         }}
       >
-        <FacebookIcon size={23} />
+        {youtube ? <YouTubeMark /> : <FacebookIcon size={23} />}
         <LockKeyhole color={teal} size={13} strokeWidth={2.5} />
-        <span style={{ flex: 1 }}>m.facebook.com</span>
+        <span style={{ flex: 1 }}>{youtube ? "m.youtube.com" : "m.facebook.com"}</span>
         <RotateCw size={17} />
         <EllipsisVertical size={17} strokeWidth={3} />
       </div>
@@ -234,10 +255,12 @@ export function Home({
   press,
   reveal,
   appsOpacity,
+  youtubePress = 1,
 }: {
   press: number;
   reveal: number;
   appsOpacity: number;
+  youtubePress?: number;
 }) {
   return (
     <AbsoluteFill style={{ color: "white" }}>
@@ -366,6 +389,9 @@ export function Home({
                       : { background: "white", boxShadow: "0 3px 10px #0003" }),
                     ...(name === "Facebook"
                       ? { transform: `scale(${press})` }
+                      : {}),
+                    ...(name === "YouTube"
+                      ? { transform: `scale(${youtubePress})` }
                       : {}),
                   }}
                 >
