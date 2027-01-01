@@ -1,0 +1,13 @@
+[
+  {"from":0,"src":"opening.wav","volume":1,"event":"Bangla master, v16 opening"},
+  {"from":65,"src":"quick-air-whoosh.mp3","volume":0.062,"event":"Space opens inside the line"},
+  {"from":117,"src":"air-whoosh.mp3","volume":0.16,"event":"Window fills the lens"},
+  {"from":155,"src":"fast-cloth-whoosh.mp3","volume":0.085,"event":"Phone pulls back"},
+  {"from":207,"src":"air-whoosh.mp3","volume":0.115,"event":"Dive toward the shortcut"},
+  {"from":246,"src":"short-ui-click.mp3","volume":0.72,"event":"Facebook button bottoms out"},
+  {"from":258,"src":"quick-air-whoosh.mp3","volume":0.115,"event":"Photo unfurls"},
+  {"from":322,"src":"air-whoosh.mp3","volume":0.145,"event":"First post resolves"},
+  {"from":416,"src":"swipe-ui-transition.mp3","volume":0.135,"event":"Swipe to Positano"},
+  {"from":497,"src":"fast-cloth-whoosh.mp3","volume":0.085,"event":"Swipe to the Alps"},
+  {"from":557,"src":"air-whoosh.mp3","volume":0.135,"event":"Set down on phone"}
+]
