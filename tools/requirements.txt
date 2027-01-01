@@ -3,9 +3,6 @@ numpy>=1.24,<3
 librosa>=0.10,<1
 soundfile>=0.12,<1
 
-# Optional deps for extended studio toolkits (uncomment or install as needed):
-# scipy>=1.11             # tools/audio/{backtime-music,solve-sfx-gains,offline-mix}.py & tools/ref/
-# matplotlib>=3.7         # audio-map.png / waveform plots
-# pillow>=10.0            # tools/qa/{uibbox,alive,inkspan}.py & tools/ref/{burst,compare,paper_cutout}.py
-# opencv-python>=4.8      # tools/ref/{camtrack,gradfit,lightmap}.py
-# playwright>=1.45        # tools/qa/look.py (Python) or Node playwright for lint-slop.mjs / brand.mjs
+# Optional deps for extended studio toolkits live in requirements-optional.txt:
+# scipy, matplotlib, pillow, opencv-python-headless (QA/CV/audio-map tools).
+# playwright is listed there but commented out (it pulls browser binaries).
