@@ -1,0 +1,13 @@
+[
+  {"from": 108, "src": "swipe-ui-transition.mp3", "volume": 0.13, "event": "Scroll to the harbor post"},
+  {"from": 232, "src": "air-whoosh.mp3", "volume": 0.12, "event": "Push into the protected figure"},
+  {"from": 342, "src": "quick-air-whoosh.mp3", "volume": 0.1, "event": "Pull back to the post"},
+  {"from": 476, "src": "fast-cloth-whoosh.mp3", "volume": 0.08, "event": "Phone leaves for the turn"},
+  {"from": 602, "src": "air-whoosh.mp3", "volume": 0.12, "event": "Home returns"},
+  {"from": 648, "src": "air-whoosh.mp3", "volume": 0.1, "event": "Travel to the YouTube tile"},
+  {"from": 692, "src": "short-ui-click.mp3", "volume": 0.7, "event": "YouTube tile bottoms out"},
+  {"from": 708, "src": "short-ui-click.mp3", "volume": 0.55, "event": "Open the nasheed"},
+  {"from": 854, "src": "short-ui-click.mp3", "volume": 0.62, "event": "Menu opens the sheet"},
+  {"from": 928, "src": "short-ui-click.mp3", "volume": 0.68, "event": "Remove Music turns on"},
+  {"from": 976, "src": "air-whoosh.mp3", "volume": 0.11, "event": "Return to the cleared player"}
+]
